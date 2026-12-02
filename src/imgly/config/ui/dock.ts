@@ -53,6 +53,9 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
   // Configure which asset libraries appear and in what order
   // ============================================================================
 
+  const isLayerListShown = () =>
+    cesdk.panels.getState('ly.img.panel.layerList').status === 'visible';
+
   // #region Dock Order
   // The Layouts plugin adds its own entry and a separator at the front of this
   // list, so the dock starts with Layouts rather than with a template library.
@@ -137,12 +140,13 @@ export function setupDock(cesdk: CreativeEditorSDK): void {
       icon: '@imgly/Layers',
       label: 'component.layerList',
       entries: [],
-      isSelected: () => cesdk.ui.isPanelOpen('//ly.img.panel/layers'),
+      // Selected while users see the panel; a click on a covered panel shows it.
+      isSelected: () => isLayerListShown(),
       onClick: () => {
-        if (cesdk.ui.isPanelOpen('//ly.img.panel/layers')) {
-          cesdk.ui.closePanel('//ly.img.panel/layers');
+        if (isLayerListShown()) {
+          cesdk.panels.close('ly.img.panel.layerList');
         } else {
-          cesdk.ui.openPanel('//ly.img.panel/layers');
+          cesdk.panels.open('ly.img.panel.layerList');
         }
       }
     }
